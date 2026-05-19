@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Auction XI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">IPL Mega Auction</p>
+          <h1>Auction XI</h1>
+        </div>
+        <button class="ghost-button" id="refreshButton" type="button">Reload Board</button>
+      </header>
+
+      <main class="screen">
+        <section class="panel active" data-view="discover" id="discoverView">
+          <div class="summary-card">
+            <div>
+              <p class="summary-label">Board progress</p>
+              <p class="summary-value" id="progressText">0 / 120</p>
+            </div>
+            <button class="ghost-button" id="resultsShortcut" type="button">Market</button>
+          </div>
+
+          <div class="deck-wrap">
+            <div class="deck-status" id="deckHint">Swipe right to bid, left to pass, pull down for the market.</div>
+            <div class="deck" id="deck">
+              <div class="empty-state hidden" id="emptyState">
+                <p class="empty-title">Your auction board is complete.</p>
+                <p class="empty-copy">Open the market to compare your bids with how everyone else built their squad.</p>
+                <button class="primary-button" id="emptyResultsButton" type="button">Open market</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="vote-button no" id="noButton" type="button">Pass</button>
+            <button class="secondary-button" id="undoButton" type="button">Undo</button>
+            <button class="vote-button yes" id="yesButton" type="button">Bid</button>
+          </div>
+        </section>
+
+        <section class="panel" data-view="results" id="resultsView">
+          <div class="results-header">
+            <div>
+              <p class="summary-label">Auction market</p>
+              <p class="results-stats" id="analyticsText">Loading analytics…</p>
+            </div>
+            <label class="sort-label">
+              Sort
+              <select id="sortSelect">
+                <option value="loved">Most wanted</option>
+                <option value="divisive">Most debated</option>
+                <option value="rejected">Most passed</option>
+                <option value="alphabetical">A to Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="results-list" id="resultsList"></div>
+        </section>
+
+        <section class="panel" data-view="matches" id="matchesView">
+          <div class="results-header">
+            <div>
+              <p class="summary-label">Steal sheet</p>
+              <p class="results-stats">Players you bid on and the market rates above 65% bid.</p>
+            </div>
+          </div>
+          <div class="results-list" id="matchesList"></div>
+        </section>
+      </main>
+
+      <nav class="tabbar">
+        <button class="tab active" data-target="discover" type="button">Scout</button>
+        <button class="tab" data-target="results" type="button">Market</button>
+        <button class="tab" data-target="matches" type="button">Targets</button>
+      </nav>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="swipe-card">
+        <div class="vote-badge badge-no">Pass</div>
+        <div class="vote-badge badge-yes">Bid</div>
+        <div class="card-image-wrap">
+          <img class="card-image" alt="" draggable="false" />
+        </div>
+        <div class="card-copy">
+          <p class="card-kicker"></p>
+          <h2 class="card-title"></h2>
+          <p class="card-description"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

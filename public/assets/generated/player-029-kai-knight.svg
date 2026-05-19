@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="900" viewBox="0 0 720 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg-28" x1="0" y1="0" x2="720" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29a7ff" />
+      <stop offset="0.55" stop-color="#0b1726" />
+      <stop offset="1" stop-color="#6ee7ff" />
+    </linearGradient>
+    <radialGradient id="spot-28" cx="360" cy="240" r="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.32" />
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ballShine-28" cx="0" cy="0" r="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="floor-28" x1="0" y1="700" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card backdrop -->
+  <rect width="720" height="900" rx="0" fill="url(#bg-28)" />
+
+  <!-- Stadium light bloom -->
+  <ellipse cx="360" cy="180" rx="420" ry="240" fill="url(#spot-28)" />
+
+  <!-- Diagonal accent stripes -->
+  <g opacity="0.18">
+    <path d="M-100 370L820 190" stroke="#a78bfa" stroke-width="42" />
+    <path d="M-100 450L820 270" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  <!-- Big watermark jersey number -->
+  <text x="360" y="540" text-anchor="middle" fill="#ffffff" fill-opacity="0.08"
+        font-size="420" font-family="Trebuchet MS, Arial, sans-serif" font-weight="900"
+        letter-spacing="-12">19</text>
+
+  <!-- Halo behind portrait -->
+  <ellipse cx="360" cy="380" rx="240" ry="280" fill="#000000" opacity="0.25" />
+  <ellipse cx="360" cy="360" rx="200" ry="240" fill="#a78bfa" opacity="0.18" />
+
+  <!-- Shoulders / jersey -->
+  <path d="M120 740C172 600 256 540 360 540C464 540 548 600 600 740V900H120V740Z" fill="#a78bfa" />
+  <path d="M120 740C172 600 256 540 360 540C464 540 548 600 600 740V760L360 700L120 760V740Z" fill="#0f2131" opacity="0.55" />
+
+  <!-- Neckline V -->
+  <path d="M310 540L360 600L410 540" stroke="#0f2131" stroke-width="6" fill="none" opacity="0.6" />
+
+  <!-- Jersey number patch -->
+  <rect x="300" y="640" width="120" height="80" rx="8" fill="#ffffff" opacity="0.12" />
+  <text x="360" y="704" text-anchor="middle" fill="#ffffff" font-size="64" font-family="Trebuchet MS, Arial, sans-serif" font-weight="900">19</text>
+
+  <!-- Neck -->
+  <rect x="324" y="430" width="72" height="120" rx="20" fill="#a06a4a" />
+  <rect x="324" y="430" width="72" height="32" rx="16" fill="#000000" opacity="0.15" />
+
+  <!-- Face (oval) -->
+  <ellipse cx="360" cy="360" rx="108" ry="128" fill="#a06a4a" />
+  <!-- Cheek shading -->
+  <ellipse cx="318" cy="396" rx="22" ry="14" fill="#000000" opacity="0.08" />
+  <ellipse cx="402" cy="396" rx="22" ry="14" fill="#000000" opacity="0.08" />
+  <!-- Eyes (just shadow strips for stylized look) -->
+  <rect x="298" y="356" width="42" height="6" rx="3" fill="#101b2d" opacity="0.8" />
+  <rect x="380" y="356" width="42" height="6" rx="3" fill="#101b2d" opacity="0.8" />
+  <!-- Brow -->
+  <path d="M296 344C310 338 332 338 342 344" stroke="#101b2d" stroke-width="4" stroke-linecap="round" opacity="0.7" fill="none" />
+  <path d="M378 344C390 338 412 338 424 344" stroke="#101b2d" stroke-width="4" stroke-linecap="round" opacity="0.7" fill="none" />
+  <!-- Nose hint -->
+  <path d="M360 380V412" stroke="#000000" stroke-width="3" stroke-linecap="round" opacity="0.18" fill="none" />
+  <!-- Mouth -->
+  <path d="M336 432C348 442 372 442 384 432" stroke="#5a2222" stroke-width="4" stroke-linecap="round" fill="none" />
+
+  <!-- Headwear (helmet / cap) -->
+  <path d="M232 256C232 184 290 132 360 132C430 132 488 184 488 256V304H232V256Z" fill="#0f2131" />
+         <path d="M232 256C232 184 290 132 360 132C430 132 488 184 488 256V268H232V256Z" fill="#a78bfa" opacity="0.85" />
+         <rect x="244" y="262" width="232" height="44" rx="6" fill="#0f2131" />
+         <path d="M256 268H464M256 282H464M256 296H464" stroke="#a78bfa" stroke-width="2" opacity="0.6" />
+         <path d="M228 230L208 250L228 270" stroke="#a78bfa" stroke-width="6" stroke-linecap="round" fill="none" />
+         <path d="M492 230L512 250L492 270" stroke="#a78bfa" stroke-width="6" stroke-linecap="round" fill="none" />
+
+  <!-- Equipment motif behind shoulder -->
+  <g opacity="0.82" transform="translate(544 730) rotate(24)">
+             <rect x="-14" y="-130" width="28" height="220" rx="10" fill="#f2d98b" />
+             <rect x="-10" y="-130" width="20" height="48" rx="5" fill="#8a6a3a" />
+             <path d="M-10 -120H10M-10 -100H10M-10 -80H10" stroke="#8a6a3a" stroke-width="1.5" opacity="0.5" />
+           </g>
+
+  <!-- Card initials chip (very subtle, lower-right corner of portrait) -->
+  <rect x="486" y="624" width="92" height="56" rx="12" fill="#ffffff" opacity="0.1" />
+  <text x="532" y="664" text-anchor="middle" fill="#ffffff" font-size="28"
+        font-family="Trebuchet MS, Arial, sans-serif" font-weight="900" opacity="0.85">KK</text>
+
+  <!-- Floor fade -->
+  <rect x="0" y="700" width="720" height="200" fill="url(#floor-28)" />
+
+  <!-- Card edge highlight -->
+  <rect x="0" y="0" width="720" height="900" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" />
+</svg>

@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* next/font injects --font-sans and --font-display */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: #06101e;
+  color: #f8fbff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  /* safe area insets for iOS notch */
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ffcc4d;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* === Stadium aurora background === */
+.bg-aurora {
+  background:
+    radial-gradient(60vmax 50vmax at 12% 8%, rgba(41, 167, 255, 0.35), transparent 60%),
+    radial-gradient(50vmax 50vmax at 88% 22%, rgba(255, 63, 164, 0.30), transparent 60%),
+    radial-gradient(70vmax 60vmax at 50% 100%, rgba(40, 242, 166, 0.18), transparent 65%),
+    radial-gradient(60vmax 50vmax at 0% 90%, rgba(255, 204, 77, 0.18), transparent 65%),
+    linear-gradient(180deg, #06101e 0%, #07111e 50%, #050b16 100%);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    background-position:
+      0% 0%, 100% 0%, 50% 100%, 0% 100%, 0 0;
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    background-position:
+      6% 4%, 94% 6%, 52% 96%, 4% 96%, 0 0;
+    filter: hue-rotate(8deg);
+  }
+}
+
+/* === Subtle film grain === */
+.bg-grain {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1.5px 1.5px;
+  mix-blend-mode: overlay;
+}
+
+/* === Glass panel === */
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(155deg, rgba(20, 32, 54, 0.65), rgba(8, 17, 31, 0.55));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* === Holographic card sheen (driven by motion value 0..1) === */
+.holo-sheen {
+  background:
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(187, 220, 255, 0.16) 46%,
+      rgba(255, 187, 240, 0.18) 50%,
+      rgba(255, 230, 150, 0.16) 54%,
+      rgba(187, 255, 220, 0.12) 60%,
+      transparent 70%
+    );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* === Auction grid (used by some panels) === */
+.auction-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* === Stadium light flares (decorative top edge) === */
+.stadium-lights::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.18), transparent 14%),
+    radial-gradient(circle at 82% 0%, rgba(255, 255, 255, 0.14), transparent 14%);
+  mix-blend-mode: screen;
+}
+
+/* === Text gradient utility === */
+.text-gradient-gold {
+  background: linear-gradient(90deg, #ffe49a 0%, #ffcc4d 40%, #ff9d4a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* === Disable text selection on the swipe card === */
+.no-touch-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
