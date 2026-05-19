@@ -1,0 +1,11 @@
+data/votes.json
+node_modules
+.env
+.next
+dist
+coverage
+.postgres
+.claude
+prisma/dev.db
+prisma/dev.db-journal
+tsconfig.tsbuildinfo

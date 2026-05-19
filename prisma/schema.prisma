@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// NOTE: SQLite doesn't support enums in Prisma 5.x — PlayerRole and VoteDecision
+// are modeled as plain `String` columns. The allowed values are kept as a
+// const object in `types/auction.ts` and validated at the API boundary.
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  votes        Vote[]
+  activityLogs ActivityLog[]
+  watchlist    Watchlist[]
+}
+
+model Player {
+  id            String        @id
+  name          String
+  role          String
+  nationality   String
+  age           Int
+  battingStyle  String
+  bowlingStyle  String
+  basePrice     Int
+  previousTeam  String
+  formRating    Int
+  riskRating    Int
+  strikeRate    Float
+  economy       Float
+  wickets       Int
+  runs          Int
+  tags          String
+  scoutingBlurb String
+  imageSvgPath  String
+  createdAt     DateTime      @default(now())
+  votes         Vote[]
+  activityLogs  ActivityLog[]
+  watchlist     Watchlist[]
+}
+
+model Vote {
+  id        String       @id @default(cuid())
+  userId    String
+  playerId  String
+  decision  String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  player    Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, playerId])
+  @@index([playerId, decision])
+  @@index([userId, updatedAt])
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  playerId  String?
+  metadata  String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  player    Player?  @relation(fields: [playerId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+model Watchlist {
+  id        String   @id @default(cuid())
+  userId    String
+  playerId  String
+  notes     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, playerId])
+}
